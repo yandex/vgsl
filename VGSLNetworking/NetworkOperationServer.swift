@@ -22,8 +22,11 @@ public final class NetworkOperationServer<RequestArgs, Response: Sendable>:
   NetworkOperationServing {
   public typealias NetworkOperation = NetworkActivityOperation<Response>
   public typealias Completion = NetworkOperation.Completion
-  public typealias OperationFactory = (_ args: RequestArgs, _ completion: @escaping Completion)
-    -> NetworkOperation
+  @preconcurrency
+  public typealias OperationFactory = @MainActor (
+    _ args: RequestArgs,
+    _ completion: @escaping Completion
+  ) -> NetworkOperation
   private let operationFactory: OperationFactory
   private let dependencies: [Operation]
   private let operationQueue: OperationQueueType

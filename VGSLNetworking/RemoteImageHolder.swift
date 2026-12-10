@@ -3,7 +3,6 @@
 import Foundation
 
 import VGSLFundamentals
-
 @_spi(Internal) import VGSLUI
 
 @preconcurrency @MainActor
@@ -161,11 +160,13 @@ public final class RemoteImageHolder: ImageHolder {
       return nil
     }
 
+    var mainImageLoaded = false
     switch placeholder {
     case let .image(image)?:
       completion((image, .cache))
     case let .imageData(imageData)?:
       imageData.makeImage(queue: imageProcessingQueue, decoder: imageDecoder) { image in
+        guard !mainImageLoaded else { return }
         completion((image, .cache))
       }
     case .view, .color, .none:
@@ -179,6 +180,9 @@ public final class RemoteImageHolder: ImageHolder {
     }
 
     return resourceRequester { [weak self] handler in
+      if handler != nil {
+        mainImageLoaded = true
+      }
       completion(handler)
       placeholderEventToken.map { self?.loadEventPipe.send(.imageLoaded(token: $0)) }
     }

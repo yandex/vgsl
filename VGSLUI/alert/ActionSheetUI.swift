@@ -3,5 +3,6 @@
 import Foundation
 
 public protocol ActionSheetUI: AnyObject {
+  @preconcurrency @MainActor
   func showActionSheet(_ model: ActionSheetModel)
 }

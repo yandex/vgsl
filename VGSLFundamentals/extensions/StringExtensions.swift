@@ -213,7 +213,7 @@ extension String {
   }
 
   public func percentEncoded() -> String {
-    addingPercentEncoding(withAllowedCharacters: URLUnreservedCharSet)!
+    addingPercentEncoding(withAllowedCharacters: .urlUnreserved)!
   }
 
   public var percentEncodedURLString: String {
@@ -242,12 +242,16 @@ extension String {
   }
 }
 
+extension CharacterSet {
+  /// URL unreserved characters defined in RFC 3986 section 2.3.
+  public static let urlUnreserved = CharacterSet(charactersIn: URLUnreservedChars)
+}
+
 // RFC 3986 section 2.2
 private let URLReservedChars = "!*'();:@&=+$,/?#[]"
 private let URLUnreservedChars =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~"
 private let URLSpecialAndLatinChars = URLReservedChars + URLUnreservedChars + "%"
-private let URLUnreservedCharSet = CharacterSet(charactersIn: URLUnreservedChars)
 private let URLAllowedCharSet = CharacterSet(charactersIn: URLReservedChars + URLUnreservedChars)
 private let URLSpecialAndLatinCharSet = CharacterSet(charactersIn: URLSpecialAndLatinChars)
 
